@@ -1,6 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-6WRNLR3PZW"></script>
@@ -13,111 +12,559 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="SingLand - Платформа для проектов, модов и многого другого от LukeMCPE.">
-    <meta name="keywords" content="SingLand, AIM, карта, проект, гейминг">
+    <meta name="keywords" content="SingLand, AIM, карта, проект, гейминг, PS Vita, моды">
     <meta name="author" content="SingLand">
     <meta name="robots" content="index, follow">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>SingLandTeam - Программирование, Проекты, Моды</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" href="icons/icon-192x192.png" type="image/png">
     <link rel="apple-touch-icon" href="icons/icon-192x192.png">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap">
-    
+
     <style>
-        html { scroll-behavior: smooth; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #e8f8f5; background-image: url('background-image.webp'); background-size: cover; background-position: center center; background-repeat: no-repeat; color: #333; transition: background-color 0.5s ease, color 0.5s ease; opacity: 0; animation: fadeIn 2s forwards; position: relative; }
-        @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
-        .clouds { position: absolute; top: 10%; width: 100%; height: 200px; pointer-events: none; z-index: 0; overflow: hidden; }
-        .clouds span { position: absolute; top: 0; font-size: 50px; animation: moveClouds 30s linear infinite; }
-        @keyframes moveClouds { 0% { left: -20%; } 100% { left: 100%; } }
-        .dark-theme { background-color: #121212; color: #e0e0e0; background-image: none; }
-        .dark-theme header { background-color: rgba(0, 191, 166, 0.8); color: white; }
-        header { background-color: rgba(0, 191, 166, 0.8); color: white; padding: 1.5em 0; text-align: center; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); animation: slideDown 0.5s ease-out; position: relative; z-index: 1; }
-        @keyframes slideDown { 0% { transform: translateY(-100%); } 100% { transform: translateY(0); } }
-        header h1 { margin: 0; font-size: 3em; animation: bounce 1.5s infinite; }
-        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-        header img { max-height: 50px; border-radius: 10px; margin-right: 15px; vertical-align: middle; animation: bounce 1.5s infinite; }
-        nav { background-color: rgba(0, 150, 136, 0.8); padding: 0.8em 0; text-align: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); animation: slideDown 0.5s ease-out; }
-        nav a { color: white; text-decoration: none; margin: 0 1.5em; font-size: 1.2em; font-weight: bold; transition: color 0.3s ease; }
-        nav a:hover { color: #e8f8f5; }
-        section { padding: 2em; max-width: 900px; margin: 2em auto; background: rgba(255, 255, 255, 0.8); border-radius: 10px; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); }
-        .dark-theme section { background: rgba(33, 33, 33, 0.9); }
-        section h2 { color: #009688; font-size: 2em; margin-bottom: 0.5em; }
-        .button { display: inline-block; padding: 0.8em 1.5em; background-color: #00bfa6; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 10px; }
-        .button:hover { background-color: #00796b; }
-        #contacts ul { list-style: none; padding: 0; }
-        #contacts ul li { margin: 0.5em 0; }
-        #contacts ul li a { color: #009688; text-decoration: none; font-weight: bold; }
-        footer { background-color: #00bfa6; color: white; text-align: center; padding: 1em 0; margin-top: 2em; }
-        .theme-switcher { position: fixed; top: 15px; right: 15px; background-color: #009688; color: white; border: none; padding: 0.5em 1em; border-radius: 20px; cursor: pointer; z-index: 1001; }
+        :root {
+            --primary: #00bfa6;
+            --primary-dark: #008e7b;
+            --accent: #00e5c7;
+            --bg-color: #e8f8f5;
+            --text-color: #1f2937;
+            --text-muted: #4b5563;
+            --card-bg: rgba(255, 255, 255, 0.82);
+            --card-border: rgba(255, 255, 255, 0.6);
+            --item-bg: rgba(255, 255, 255, 0.7);
+            --nav-bg: rgba(0, 150, 136, 0.88);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 14px 35px rgba(0, 191, 166, 0.22);
+        }
+
+        .dark-theme {
+            --bg-color: #0f172a;
+            --text-color: #f1f5f9;
+            --text-muted: #94a3b8;
+            --card-bg: rgba(30, 41, 59, 0.85);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --item-bg: rgba(15, 23, 42, 0.65);
+            --nav-bg: rgba(15, 23, 42, 0.88);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            --shadow-hover: 0 14px 35px rgba(0, 191, 166, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            background-image: url('background-image.webp');
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: var(--text-color);
+            transition: background-color 0.4s ease, color 0.4s ease;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        body.dark-theme {
+            background-image: radial-gradient(circle at top right, rgba(0, 191, 166, 0.12), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(14, 165, 233, 0.1), transparent 40%);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Облака */
+        .clouds {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .clouds span {
+            position: absolute;
+            font-size: 48px;
+            opacity: 0.45;
+            left: -15%;
+            animation: moveClouds linear infinite;
+            filter: blur(0.5px);
+        }
+
+        .dark-theme .clouds span {
+            opacity: 0.12;
+        }
+
+        .clouds span:nth-child(1) { top: 8%; font-size: 55px; animation-duration: 38s; animation-delay: 0s; }
+        .clouds span:nth-child(2) { top: 22%; font-size: 40px; animation-duration: 50s; animation-delay: -12s; }
+        .clouds span:nth-child(3) { top: 45%; font-size: 62px; animation-duration: 44s; animation-delay: -25s; }
+        .clouds span:nth-child(4) { top: 68%; font-size: 38px; animation-duration: 56s; animation-delay: -8s; }
+        .clouds span:nth-child(5) { top: 82%; font-size: 50px; animation-duration: 42s; animation-delay: -30s; }
+
+        @keyframes moveClouds {
+            from { transform: translateX(0); }
+            to { transform: translateX(130vw); }
+        }
+
+        /* Переключатель темы */
+        .theme-switcher {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: var(--text-color);
+            border: 1px solid var(--card-border);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1001;
+            box-shadow: var(--shadow);
+            transition: transform 0.25s ease, background 0.3s ease;
+        }
+
+        .theme-switcher:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, rgba(0, 191, 166, 0.9), rgba(0, 137, 123, 0.9));
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 2.5rem 1rem 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .header-brand {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        header img {
+            height: 58px;
+            width: 58px;
+            object-fit: cover;
+            border-radius: 14px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        header p.subtitle {
+            margin: 0.6rem 0 0;
+            font-size: 1.05rem;
+            opacity: 0.92;
+            font-weight: 500;
+        }
+
+        /* Навигация */
+        nav {
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 0.85rem 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1.2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            position: relative;
+            padding: 0.3rem 0;
+            transition: opacity 0.25s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            border-radius: 2px;
+            transition: width 0.25s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Основной контент */
+        main {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+            padding: 1.5rem 1rem 3rem;
+        }
+
+        section {
+            padding: 2rem;
+            max-width: 1000px;
+            margin: 1.8rem auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        section h2 {
+            color: var(--primary);
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 0 0 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #about p {
+            font-size: 1.08rem;
+            line-height: 1.7;
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        /* Сетка проектов */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .project-card {
+            background: var(--item-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .project-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--primary-dark);
+            background: rgba(0, 191, 166, 0.14);
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            margin-bottom: 0.75rem;
+            width: fit-content;
+        }
+
+        .dark-theme .project-tag {
+            color: var(--accent);
+            background: rgba(0, 191, 166, 0.18);
+        }
+
+        .project-card h3 {
+            margin: 0 0 0.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .project-card p {
+            margin: 0 0 1.2rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            flex-grow: 1;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.7rem 1.2rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 191, 166, 0.25);
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+            box-shadow: 0 6px 16px rgba(0, 191, 166, 0.38);
+        }
+
+        /* Контакты */
+        .contacts-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.75rem 1.3rem;
+            background: var(--item-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .contact-link:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Футер */
+        footer {
+            background: rgba(0, 150, 136, 0.9);
+            backdrop-filter: blur(8px);
+            color: white;
+            text-align: center;
+            padding: 1.2rem 1rem;
+            font-size: 0.92rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dark-theme footer {
+            background: rgba(15, 23, 42, 0.92);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 600px) {
+            section {
+                padding: 1.4rem;
+                border-radius: 16px;
+            }
+            nav a {
+                margin: 0 0.7rem;
+                font-size: 0.92rem;
+            }
+            .contacts-list {
+                flex-direction: column;
+            }
+            .contact-link {
+                justify-content: center;
+            }
+        }
     </style>
 </head>
 <body>
-    <button class="theme-switcher" onclick="toggleTheme()">🌙</button>
-    <div class="clouds">
+    <button class="theme-switcher" id="themeBtn" onclick="toggleTheme()" aria-label="Переключить тему">🌙</button>
+
+    <div class="clouds" aria-hidden="true">
         <span>☁️</span><span>☁️</span><span>☁️</span><span>☁️</span><span>☁️</span>
     </div>
+
     <header>
-        <img src="logo.webp" alt="Логотип SingLandTeam" loading="lazy">
-        <h1>SingLandTeam</h1>
+        <div class="header-brand">
+            <img src="logo.webp" alt="Логотип SingLandTeam" loading="lazy">
+            <h1>SingLandTeam</h1>
+        </div>
+        <p class="subtitle">Программирование • Порты • Моды • Гейминг</p>
     </header>
+
     <nav>
         <a href="#about">Обо мне</a>
         <a href="#projects">Мои проекты</a>
         <a href="#contacts">Контакты</a>
     </nav>
 
-    <section id="about">
-        <h2>Обо мне</h2>
-        <p>Привет! Я LukeMCPE, контент мейкер, а так же разработчик модов. Здесь вы можете найти мои проекты, а также ссылки на мой канал и социальные сети.</p>
-    </section>
+    <main>
+        <section id="about">
+            <h2>👋 Обо мне</h2>
+            <p>Привет! Я <strong>LukeMCPE</strong> — контент-мейкер, разработчик модов и портов. Здесь собраны мои проекты, утилиты и ссылки на канал и социальные сети.</p>
+        </section>
 
-    <section id="projects">
-        <h2>Мои проекты</h2>
-        <div>
-            <h3>Days Counter Mod ByLukeMCPE</h3>
-            <p>Мод для Minecraft, добавляющий новые возможности.</p>
-            <a href="https://modrinth.com/mod/days-counter" class="button" target="_blank">Скачать</a>
-            
-            <h3>SingLandTeam Карта</h3>
-            <p>Карта для Garrys Mod AIM.</p>
-            <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3233652161" class="button" target="_blank">Скачать карту</a>
+        <section id="projects">
+            <h2>🚀 Мои проекты</h2>
+            <div class="projects-grid">
 
-            <h3> Supercow Vita</h3>
-            <p>🔥🔥  Supercow Vita By LukeMCPE 🔥🔥</p>
-            <a href="https://www.rinnegatamante.eu/vitadb/#/info/2087" class="button" target="_blank">Скачать Порт</a>
-            
-            <h3>Luke NextBot</h3>
-            <p>NEXTBOT для GMod с уникальным дизайном.</p>
-            <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3110653798" class="button" target="_blank">Скачать NextBot</a>
-            
-            <h3>Falling Trees</h3>
-            <p>🔥🔥 Falling Trees By LukeMCPE 🔥🔥</p>
-            <a href="https://modrinth.com/mod/falling-trees-by-lukemcpe" class="button" target="_blank">Скачать Мод</a>
-            
-            <h3>PCOptimizerByLukeMCPE</h3>
-            <p>Легковесная утилита для оптимизации Windows.</p>
-            <a href="https://github.com/Lukemcpe/PCOptimizerByLukeMCPE" class="button" target="_blank">Скачать PCOptimizer</a>
-        </div>
-    </section>
+                <article class="project-card">
+                    <div>
+                        <span class="project-tag">PS Vita Port</span>
+                        <h3>Swamp Attack 2 Vita</h3>
+                        <p>Порт игры Swamp Attack 2 для PlayStation Vita от LukeMCPE.</p>
+                    </div>
+                    <a href="https://github.com/Lukemcpe/Swamp_Attack2Vita" class="button" target="_blank" rel="noopener noreferrer">Открыть на GitHub</a>
+                </article>
 
-    <section id="contacts">
-        <h2>Контакты</h2>
-        <ul>
-            <li><a href="https://www.youtube.com/@SingLandST" target="_blank">YouTube: SingLandTeam</a></li>
-            <li><a href="https://discord.gg/uauTcR2Emz" target="_blank">Discord</a></li>
-            <li><a href="https://www.twitch.tv/luke_mcpe" target="_blank">Twitch</a></li>
-        </ul>
-    </section>
+                <article class="project-card">
+                    <div>
+                        <span class="project-tag">PS Vita Port</span>
+                        <h3>Supercow Vita</h3>
+                        <p>Порт культовой игры Supercow для PlayStation Vita от LukeMCPE.</p>
+                    </div>
+                    <a href="https://www.rinnegatamante.eu/vitadb/#/info/2087" class="button" target="_blank" rel="noopener noreferrer">Скачать порт</a>
+                </article>
+
+                <article class="project-card">
+                    <div>
+                        <span class="project-tag">Minecraft Mod</span>
+                        <h3>Days Counter Mod</h3>
+                        <p>Удобный мод для Minecraft, добавляющий счётчик дней и новые возможности.</p>
+                    </div>
+                    <a href="https://modrinth.com/mod/days-counter" class="button" target="_blank" rel="noopener noreferrer">Скачать мод</a>
+                </article>
+
+                <article class="project-card">
+                    <div>
+                        <span class="project-tag">Minecraft Mod</span>
+                        <h3>Falling Trees</h3>
+                        <p>Мод для Minecraft с реалистичной механикой падения деревьев.</p>
+                    </div>
+                    <a href="https://modrinth.com/mod/falling-trees-by-lukemcpe" class="button" target="_blank" rel="noopener noreferrer">Скачать мод</a>
+                </article>
+
+                <article class="project-card">
+                    <div>
+                        <span class="project-tag">Windows Tool</span>
+                        <h3>PCOptimizer</h3>
+                        <p>Легковесная утилита для быстрой оптимизации системы Windows.</p>
+                    </div>
+                    <a href="https://github.com/Lukemcpe/PCOptimizerByLukeMCPE" class="button" target="_blank" rel="noopener noreferrer">Скачать утилиту</a>
+                </article>
+
+                <article class="project-card">
+                    <div>
+                        <span class="project-tag">Garry's Mod</span>
+                        <h3>SingLandTeam Карта</h3>
+                        <p>Авторская AIM-карта для динамичных сражений в Garry's Mod.</p>
+                    </div>
+                    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3233652161" class="button" target="_blank" rel="noopener noreferrer">Скачать карту</a>
+                </article>
+
+                <article class="project-card">
+                    <div>
+                        <span class="project-tag">Garry's Mod</span>
+                        <h3>Luke NextBot</h3>
+                        <p>NextBot для Garry's Mod с уникальным дизайном и поведением.</p>
+                    </div>
+                    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3110653798" class="button" target="_blank" rel="noopener noreferrer">Скачать NextBot</a>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="contacts">
+            <h2>📬 Контакты</h2>
+            <ul class="contacts-list">
+                <li>
+                    <a href="https://www.youtube.com/@SingLandST" class="contact-link" target="_blank" rel="noopener noreferrer">
+                        ▶️ YouTube: SingLandTeam
+                    </a>
+                </li>
+                <li>
+                    <a href="https://discord.gg/uauTcR2Emz" class="contact-link" target="_blank" rel="noopener noreferrer">
+                        💬 Discord
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.twitch.tv/luke_mcpe" class="contact-link" target="_blank" rel="noopener noreferrer">
+                        🟣 Twitch
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
 
     <footer>
         <p>&copy; 2026 SingLandTeam. Все права защищены.</p>
     </footer>
 
     <script>
-        function toggleTheme() { document.body.classList.toggle("dark-theme"); }
+        const themeBtn = document.getElementById('themeBtn');
+
+        function applyTheme(isDark) {
+            document.body.classList.toggle('dark-theme', isDark);
+            themeBtn.textContent = isDark ? '☀️' : '🌙';
+        }
+
+        function toggleTheme() {
+            const isDark = !document.body.classList.contains('dark-theme');
+            applyTheme(isDark);
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+
+        if (localStorage.getItem('theme') === 'dark') {
+            applyTheme(true);
+        }
     </script>
 </body>
 </html>
